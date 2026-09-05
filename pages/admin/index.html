@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110b18">
+  <meta name="robots" content="noindex,nofollow">
+  <title>TYPE MATCH 16 | 관리자 통계</title>
+  <style>
+    :root{--bg:#110b18;--panel:#1b1225;--line:rgba(255,255,255,.14);--text:#fffafc;--muted:#b9adbe;--pink:#ee3c9a;--lime:#c7f04b;--violet:#8f6aff}
+    *{box-sizing:border-box}html{min-height:100%}body{min-height:100vh;margin:0;color:var(--text);background:radial-gradient(circle at 15% 10%,rgba(238,60,154,.15),transparent 28%),radial-gradient(circle at 90% 2%,rgba(143,106,255,.15),transparent 28%),var(--bg);font-family:Pretendard,"SUIT","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}button,input{font:inherit}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}.hidden{display:none!important}.logo{display:inline-flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:950;letter-spacing:-.045em}.logo-mark{width:38px;height:38px;display:grid;place-items:center;color:var(--bg);background:var(--lime);border-radius:11px;font-size:.86rem;font-weight:1000;transform:rotate(-5deg)}.kicker{display:block;margin-bottom:12px;color:var(--pink);font-size:.7rem;font-weight:950;letter-spacing:.14em}.primary,.outline{min-height:48px;padding:0 19px;border-radius:13px;font-weight:900;cursor:pointer}.primary{border:0;color:#190c18;background:var(--lime)}.outline{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.04)}.login-shell{min-height:100vh;display:grid;place-items:center;padding:22px}.login-card{width:min(460px,100%);padding:42px;border:1px solid var(--line);border-radius:26px;background:rgba(27,18,37,.92);box-shadow:0 30px 90px rgba(0,0,0,.3)}.login-card .logo{margin-bottom:44px}.login-card h1{margin:0 0 12px;font-size:2.5rem;letter-spacing:-.05em}.login-card p{margin:0 0 28px;color:var(--muted);line-height:1.7}.login-card label{display:grid;gap:9px;color:var(--muted);font-size:.75rem;font-weight:850}.login-card input{height:54px;padding:0 16px;border:1px solid rgba(255,255,255,.24);border-radius:13px;color:#fff;background:rgba(255,255,255,.04)}.login-card .primary{width:100%;margin-top:16px}.error{min-height:20px;margin:10px 0 0!important;color:#ff82bd!important;font-size:.75rem}.admin-shell{width:min(1180px,calc(100% - 40px));margin:auto;padding:58px 0 80px}.admin-header{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:35px}.admin-header h1{margin:0 0 9px;font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.06em}.admin-header p{margin:0;color:var(--muted)}.admin-actions{display:flex;gap:8px}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:17px}.metric-grid article,.admin-card{border:1px solid var(--line);background:rgba(27,18,37,.8)}.metric-grid article{padding:22px;border-radius:19px}.metric-grid span{display:block;margin-bottom:17px;color:var(--pink);font-size:.61rem;font-weight:950;letter-spacing:.1em}.metric-grid strong{display:block;margin-bottom:5px;font-size:clamp(1.65rem,3vw,2.55rem);letter-spacing:-.05em}.metric-grid small{color:var(--muted)}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.admin-card{padding:28px;border-radius:22px}.admin-card.full{grid-column:1/-1}.admin-card>header{display:flex;align-items:center;gap:12px;margin-bottom:24px}.admin-card>header span{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;color:var(--bg);background:var(--lime);font-size:.61rem;font-weight:950}.admin-card h2{margin:0;font-size:1.05rem}.bar-list{display:grid;gap:13px}.bar-row p{display:flex;justify-content:space-between;margin:0 0 7px;font-size:.73rem}.bar-row p span{color:var(--muted)}.track{display:block;height:7px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.07)}.track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--pink),var(--violet))}.daily-chart{height:210px;display:flex;align-items:end;gap:10px;padding-top:25px}.day{height:100%;min-width:26px;flex:1;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:7px}.day i{width:min(32px,75%);min-height:8px;border-radius:7px 7px 2px 2px;background:linear-gradient(var(--pink),var(--violet))}.day b{font-size:.65rem}.day span{color:var(--muted);font-size:.58rem}.questions{display:grid;gap:13px}.question{padding:19px;border:1px solid var(--line);border-radius:16px}.question h3{margin:0 0 16px;font-size:.82rem;line-height:1.5}.choice{display:grid;grid-template-columns:minmax(0,2fr) minmax(110px,1fr) 42px;align-items:center;gap:12px;margin:9px 0;font-size:.68rem}.choice>span{display:flex;align-items:center;gap:8px;color:var(--muted);line-height:1.4}.choice>span b{width:23px;height:23px;display:grid;place-items:center;flex:0 0 auto;border:1px solid var(--line);border-radius:7px;color:#fff}.choice strong{text-align:right}.recent{display:grid;overflow-x:auto}.recent-row{min-width:570px;display:grid;grid-template-columns:1.3fr .8fr .8fr .6fr;gap:12px;padding:12px 5px;border-bottom:1px solid var(--line);font-size:.73rem}.recent-head{color:var(--muted);font-size:.61rem;font-weight:850}.recent a{color:var(--lime);text-decoration:none}.empty{margin:15px 0;color:var(--muted);font-size:.75rem}
+    @media(max-width:760px){.admin-shell{width:min(100% - 24px,1180px);padding:38px 0 60px}.admin-header{align-items:stretch;flex-direction:column}.admin-actions{display:grid;grid-template-columns:1fr 1fr}.metric-grid,.admin-grid{grid-template-columns:1fr}.admin-card.full{grid-column:auto}.login-card{padding:30px 22px}.choice{grid-template-columns:1fr 42px}.choice .track{display:none}.daily-chart{gap:5px}.day span{font-size:.5rem}}
+  </style>
+</head>
+<body>
+  <main id="login" class="login-shell">
+    <form id="loginForm" class="login-card">
+      <a class="logo" href="../"><span class="logo-mark">16</span><span>TYPE MATCH</span></a>
+      <span class="kicker">OWNER ONLY</span>
+      <h1>관리자 통계</h1>
+      <p>참여자의 익명 결과와 질문별 선택률을 확인할 수 있어요.</p>
+      <label>관리자 비밀번호<input id="password" type="password" autocomplete="current-password" required></label>
+      <p id="loginError" class="error" role="alert"></p>
+      <button class="primary" type="submit">통계 확인하기</button>
+    </form>
+  </main>
+
+  <main id="dashboard" class="admin-shell hidden">
+    <header class="admin-header">
+      <div><span class="kicker">LIVE ADMIN ANALYTICS</span><h1>TYPE MATCH 16 통계</h1><p>개인정보 없이 MBTI, 추천 결과와 7개 답변만 집계합니다.</p></div>
+      <div class="admin-actions"><button id="refresh" class="outline">새로고침</button><button id="logout" class="outline">로그아웃</button></div>
+    </header>
+    <section id="metrics" class="metric-grid"></section>
+    <div class="admin-grid">
+      <section class="admin-card"><header><span>01</span><h2>나의 MBTI 분포</h2></header><div id="myTypes" class="bar-list"></div></section>
+      <section class="admin-card"><header><span>02</span><h2>추천 이상형 분포</h2></header><div id="idealTypes" class="bar-list"></div></section>
+      <section class="admin-card full"><header><span>03</span><h2>최근 14일 참여</h2></header><div id="daily" class="daily-chart"></div></section>
+      <section class="admin-card full"><header><span>04</span><h2>질문별 선택률</h2></header><div id="questions" class="questions"></div></section>
+      <section class="admin-card full"><header><span>05</span><h2>최근 완료 결과</h2></header><div id="recent" class="recent"></div></section>
+    </div>
+  </main>
+
+  <script>
+    const API_BASE="https://type-match-16.sujeonghan030.chatgpt.site";
+    const QUESTION_TEXTS=[
+      ["지친 한 주가 끝난 금요일 밤, 연인이 제안해줬으면 하는 데이트는?",["사람 많은 신상 공간으로 나가 즉흥적으로 놀기","둘만 있는 편안한 공간에서 영화와 야식 즐기기","조용한 전시를 보고 카페에서 깊은 대화 나누기","미리 정한 근교 코스를 알차게 돌고 돌아오기"]],
+      ["나에게 가장 안정감을 주는 연락 방식은?",["사진과 농담을 수시로 주고받는 빠른 티키타카","바빠도 정해진 시간에는 꼭 안부를 묻는 꾸준함","횟수보다 서로의 생각을 깊이 나누는 긴 대화","필요한 내용과 해결책을 분명하게 공유하는 연락"]],
+      ["서운한 일이 생겼을 때, 상대가 가장 먼저 해줬으면 하는 행동은?",["내 감정을 충분히 공감하고 편하게 말하도록 기다려주기","문제의 원인을 정리하고 다시 생기지 않을 방법 찾기","잠깐 각자 생각한 뒤 차분하게 다시 이야기하기","피하지 않고 바로 만나 솔직하게 풀어버리기"]],
+      ["둘이 여행을 준비할 때 가장 마음이 편한 방식은?",["숙소와 이동, 맛집까지 미리 예약한 확실한 계획","큰 방향만 정하고 그날 기분에 따라 움직이기","아예 현지에서 즉흥적으로 재밌는 곳을 발견하기","서로 하고 싶은 것을 나눠 번갈아 코스 정하기"]],
+      ["처음 만난 사람에게 가장 강하게 끌리는 순간은?",["낯선 자리에서도 분위기를 밝게 이끌고 표현할 때","말을 많이 하지 않아도 내 이야기를 세심하게 들을 때","복잡한 상황을 침착하고 능숙하게 해결할 때","남들과 다른 취향과 독특한 생각을 보여줄 때"]],
+      ["연인과 미래를 이야기할 때 가장 중요하게 느껴지는 것은?",["돈과 생활 방식까지 포함한 구체적이고 현실적인 계획","평범한 날에도 서로를 돌보는 안정적인 일상","각자가 꿈꾸는 삶과 앞으로의 가능성에 관한 대화","연애 중에도 각자의 목표와 혼자만의 시간을 지키기"]],
+      ["내 이상형에게 반드시 있었으면 하는 단 하나의 매력은?",["함께 있으면 어떤 순간도 재미있어지는 에너지","기분에 따라 달라지지 않는 태도와 신뢰","내 마음을 안전하게 꺼낼 수 있는 공감 능력","서로의 세계를 존중하게 만드는 지성과 독립성"]]
+    ];
+    let adminPassword=sessionStorage.getItem("tm16-admin-password")||"";
+    const login=document.querySelector("#login"),dashboard=document.querySelector("#dashboard"),loginError=document.querySelector("#loginError");
+
+    async function loadStats(password=adminPassword){
+      const response=await fetch(`${API_BASE}/api/admin/stats`,{cache:"no-store",headers:{"x-admin-password":password}});
+      if(response.status===401) throw new Error("unauthorized");
+      if(!response.ok) throw new Error("load failed");
+      adminPassword=password;sessionStorage.setItem("tm16-admin-password",password);
+      render(await response.json());login.classList.add("hidden");dashboard.classList.remove("hidden");
+    }
+
+    function renderBars(target,rows,total){
+      target.innerHTML=rows.length?rows.map(row=>{const count=Number(row.count),percent=total?Math.round(count/total*100):0;return `<div class="bar-row"><p><b>${row.type}</b><span>${count}명 · ${percent}%</span></p><i class="track"><i style="width:${percent}%"></i></i></div>`}).join(""):"<p class='empty'>아직 데이터가 없어요.</p>";
+    }
+
+    function render(stats){
+      const topMy=stats.myTypes[0]?.type||"-",topIdeal=stats.idealTypes[0]?.type||"-",topPair=stats.pairs[0]?`${stats.pairs[0].my_type} × ${stats.pairs[0].ideal_type}`:"-";
+      document.querySelector("#metrics").innerHTML=`<article><span>TOTAL RESPONSES</span><strong>${stats.total}</strong><small>누적 완료 결과</small></article><article><span>TOP MY TYPE</span><strong>${topMy}</strong><small>가장 많은 참여 유형</small></article><article><span>TOP IDEAL TYPE</span><strong>${topIdeal}</strong><small>가장 많이 추천된 유형</small></article><article><span>POPULAR PAIR</span><strong>${topPair}</strong><small>가장 많이 나온 조합</small></article>`;
+      renderBars(document.querySelector("#myTypes"),stats.myTypes,stats.total);renderBars(document.querySelector("#idealTypes"),stats.idealTypes,stats.total);
+      const max=Math.max(1,...stats.daily.map(item=>Number(item.count)));document.querySelector("#daily").innerHTML=stats.daily.length?stats.daily.map(item=>`<div class="day"><i style="height:${Math.max(8,Number(item.count)/max*100)}%"></i><b>${item.count}</b><span>${String(item.day).slice(5)}</span></div>`).join(""):"<p class='empty'>아직 데이터가 없어요.</p>";
+      document.querySelector("#questions").innerHTML=QUESTION_TEXTS.map(([title,answers],index)=>{const rows=stats.questions[index]||[],total=rows.reduce((sum,row)=>sum+Number(row.count),0);return `<article class="question"><h3>Q${index+1}. ${title}</h3>${answers.map((answer,choice)=>{const count=Number(rows.find(row=>Number(row.choice)===choice)?.count||0),percent=total?Math.round(count/total*100):0;return `<p class="choice"><span><b>${String.fromCharCode(65+choice)}</b>${answer}</span><i class="track"><i style="width:${percent}%"></i></i><strong>${percent}%</strong></p>`}).join("")}</article>`}).join("");
+      document.querySelector("#recent").innerHTML=`<div class="recent-row recent-head"><span>완료 시각</span><span>나의 유형</span><span>추천 유형</span><span>결과</span></div>${stats.recent.length?stats.recent.map(row=>`<div class="recent-row"><span>${new Intl.DateTimeFormat("ko-KR",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Seoul"}).format(row.created_at)}</span><b>${row.my_type}</b><b>${row.ideal_type}</b><a href="../?result=${row.id}" target="_blank" rel="noopener">열기 ↗</a></div>`).join(""):"<p class='empty'>아직 완료된 결과가 없어요.</p>"}`;
+    }
+
+    document.querySelector("#loginForm").addEventListener("submit",async event=>{event.preventDefault();loginError.textContent="";const password=document.querySelector("#password").value;try{await loadStats(password);document.querySelector("#password").value=""}catch(error){loginError.textContent=error.message==="unauthorized"?"비밀번호가 맞지 않아요.":"통계를 불러오지 못했어요."}});
+    document.querySelector("#refresh").addEventListener("click",()=>loadStats().catch(()=>{loginError.textContent="통계를 다시 불러오지 못했어요."}));
+    document.querySelector("#logout").addEventListener("click",()=>{sessionStorage.removeItem("tm16-admin-password");adminPassword="";dashboard.classList.add("hidden");login.classList.remove("hidden")});
+    if(adminPassword) loadStats().catch(()=>{sessionStorage.removeItem("tm16-admin-password");adminPassword=""});
+  </script>
+</body>
+</html>

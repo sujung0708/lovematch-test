@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#140d1d">
+  <meta name="description" content="나의 MBTI와 7가지 연애 상황을 분석해 16개 MBTI 중 맞춤형 이상형을 추천하는 테스트">
+  <title>TYPE MATCH 16 | MBTI 맞춤 이상형 테스트</title>
+  <style>
+    :root {
+      --bg: #110b18;
+      --panel: #1b1225;
+      --panel-2: #23172f;
+      --line: rgba(255,255,255,.14);
+      --line-strong: rgba(255,255,255,.27);
+      --text: #fffafc;
+      --muted: #b9adbe;
+      --pink: #ee3c9a;
+      --pink-deep: #c82078;
+      --lime: #c7f04b;
+      --yellow: #f2d15c;
+      --violet: #8f6aff;
+      --cyan: #65d8dd;
+      --radius: 28px;
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(238,60,154,.15), transparent 29%),
+        radial-gradient(circle at 88% 8%, rgba(143,106,255,.15), transparent 31%),
+        var(--bg);
+      font-family: Pretendard, "SUIT", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      opacity: .18;
+      background-image:
+        linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+      pointer-events: none;
+    }
+
+    button { color: inherit; font: inherit; }
+    button:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+
+    .ambient {
+      position: fixed;
+      z-index: -1;
+      width: 420px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: .12;
+      pointer-events: none;
+    }
+    .ambient.a { left: -240px; top: 42%; background: var(--pink); }
+    .ambient.b { right: -250px; bottom: -120px; background: var(--violet); }
+
+    .site-header {
+      width: min(1180px, calc(100% - 40px));
+      height: 84px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 950;
+      letter-spacing: -.045em;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: var(--bg);
+      background: var(--lime);
+      border-radius: 11px;
+      font-size: .86rem;
+      font-weight: 1000;
+      transform: rotate(-5deg);
+      box-shadow: 0 0 30px rgba(199,240,75,.2);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 12px var(--pink);
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 40px));
+      min-height: calc(100vh - 84px);
+      margin: 0 auto;
+      padding: 54px 0 80px;
+      display: grid;
+      align-items: center;
+    }
+
+    .screen { display: none; animation: reveal .5s var(--ease) both; }
+    .screen.is-active { display: block; }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 20px;
+      color: var(--lime);
+      font-size: .72rem;
+      font-weight: 950;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .kicker::before { content: ""; width: 30px; height: 2px; background: currentColor; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(380px, .85fr);
+      align-items: center;
+      gap: clamp(56px, 8vw, 110px);
+    }
+
+    .hero-copy h1 {
+      max-width: 720px;
+      margin-bottom: 26px;
+      font-size: clamp(3.35rem, 7vw, 6.65rem);
+      line-height: .94;
+      letter-spacing: -.082em;
+      font-weight: 950;
+      word-break: keep-all;
+    }
+
+    .hero-copy h1 em {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--pink);
+      font-style: normal;
+      white-space: nowrap;
+    }
+
+    .hero-lead {
+      max-width: 590px;
+      margin-bottom: 34px;
+      color: var(--muted);
+      font-size: 1.04rem;
+      line-height: 1.82;
+      word-break: keep-all;
+    }
+
+    .hero-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+
+    .primary-button, .outline-button, .text-button {
+      border: 0;
+      cursor: pointer;
+      font-weight: 900;
+      transition: transform .2s var(--ease), background .2s ease, box-shadow .2s ease;
+    }
+
+    .primary-button {
+      min-height: 60px;
+      padding: 0 27px;
+      color: #160d1e;
+      background: var(--lime);
+      border-radius: 999px;
+      box-shadow: 0 12px 40px rgba(199,240,75,.16);
+    }
+    .primary-button:hover { transform: translateY(-3px); box-shadow: 0 16px 45px rgba(199,240,75,.24); }
+
+    .hero-mini {
+      color: #8f8295;
+      font-size: .73rem;
+      line-height: 1.5;
+    }
+
+    .method-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      max-width: 610px;
+      margin-top: 58px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--line);
+    }
+    .method-item { padding: 18px; background: rgba(20,13,29,.84); }
+    .method-no { display: block; margin-bottom: 7px; color: var(--pink); font-size: .67rem; font-weight: 950; letter-spacing: .13em; }
+    .method-item strong { display: block; font-size: .84rem; }
+
+    .orbit-card {
+      position: relative;
+      min-height: 540px;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .orbit-card::before, .orbit-card::after {
+      content: "";
+      position: absolute;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+    }
+    .orbit-card::before { width: 390px; height: 390px; }
+    .orbit-card::after { width: 265px; height: 265px; border-style: dashed; animation: rotate 24s linear infinite; }
+
+    .core {
+      position: relative;
+      z-index: 2;
+      width: 175px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 28%, #ff82bd, var(--pink-deep) 48%, #6f174a 100%);
+      box-shadow: 0 0 80px rgba(238,60,154,.25), inset 0 0 35px rgba(255,255,255,.18);
+    }
+    .core::after { content: "♥"; color: white; font-size: 3.4rem; filter: drop-shadow(0 7px 14px rgba(0,0,0,.3)); }
+
+    .type-float {
+      position: absolute;
+      z-index: 3;
+      min-width: 118px;
+      padding: 14px 17px;
+      border: 1px solid var(--line-strong);
+      border-radius: 15px;
+      background: rgba(31,20,42,.82);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 55px rgba(0,0,0,.24);
+    }
+    .type-float b { display: block; margin-bottom: 5px; font-size: 1.18rem; letter-spacing: .03em; }
+    .type-float span { color: var(--muted); font-size: .65rem; }
+    .type-float.one { left: 1%; top: 18%; transform: rotate(-5deg); }
+    .type-float.two { right: 0; top: 24%; transform: rotate(5deg); }
+    .type-float.three { left: 4%; bottom: 18%; transform: rotate(4deg); }
+    .type-float.four { right: 3%; bottom: 16%; transform: rotate(-5deg); }
+    .type-float.one b { color: var(--pink); }
+    .type-float.two b { color: var(--violet); }
+    .type-float.three b { color: var(--cyan); }
+    .type-float.four b { color: var(--lime); }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 38px;
+    }
+    .section-head h2 {
+      max-width: 760px;
+      margin-bottom: 10px;
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      line-height: 1.04;
+      letter-spacing: -.065em;
+      font-weight: 950;
+      word-break: keep-all;
+    }
+    .section-head p { margin: 0; color: var(--muted); line-height: 1.7; word-break: keep-all; }
+
+    .selection-count {
+      flex: 0 0 auto;
+      padding: 11px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 850;
+      letter-spacing: .06em;
+    }
+
+    .type-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .type-group {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(27,18,37,.74);
+      backdrop-filter: blur(14px);
+    }
+    .group-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .group-head strong { font-size: .92rem; }
+    .group-head span { color: var(--muted); font-size: .65rem; font-weight: 800; letter-spacing: .12em; }
+    .type-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    .type-button {
+      position: relative;
+      min-height: 86px;
+      padding: 13px 8px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(255,255,255,.025);
+      cursor: pointer;
+      text-align: center;
+      transition: transform .2s var(--ease), border-color .2s ease, background .2s ease;
+    }
+    .type-button:hover { transform: translateY(-3px); border-color: var(--line-strong); background: rgba(255,255,255,.065); }
+    .type-button strong { display: block; margin-bottom: 7px; font-size: 1rem; letter-spacing: .055em; }
+    .type-button small { display: block; color: var(--muted); font-size: .59rem; line-height: 1.35; }
+    .type-button.is-selected { border-color: var(--lime); background: rgba(199,240,75,.1); box-shadow: inset 0 0 0 1px var(--lime); }
+    .type-button.is-selected::after { content: "✓"; position: absolute; right: 8px; top: 7px; color: var(--lime); font-size: .7rem; font-weight: 950; }
+    .type-group[data-color="violet"] .group-head strong { color: #b59eff; }
+    .type-group[data-color="green"] .group-head strong { color: #7be0b2; }
+    .type-group[data-color="blue"] .group-head strong { color: #81c7ff; }
+    .type-group[data-color="yellow"] .group-head strong { color: var(--yellow); }
+
+    .selection-footer {
+      margin-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    .selected-readout { color: var(--muted); font-size: .84rem; }
+    .selected-readout b { color: var(--lime); }
+    .primary-button:disabled { opacity: .35; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .quiz-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 30px; align-items: stretch; }
+    .quiz-aside, .quiz-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(27,18,37,.78);
+      backdrop-filter: blur(18px);
+    }
+    .quiz-aside { padding: 28px; display: flex; flex-direction: column; }
+    .aside-label { color: var(--muted); font-size: .65rem; font-weight: 900; letter-spacing: .14em; }
+    .my-type-display { margin: 12px 0 7px; font-size: 2.45rem; font-weight: 950; letter-spacing: -.03em; }
+    .my-type-caption { color: var(--muted); font-size: .78rem; line-height: 1.55; }
+    .progress-list { margin: 42px 0 0; display: grid; gap: 12px; }
+    .progress-step { display: grid; grid-template-columns: 23px 1fr; align-items: center; gap: 10px; color: #796e7f; font-size: .69rem; font-weight: 850; }
+    .progress-step i { width: 23px; height: 23px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; font-style: normal; font-size: .6rem; }
+    .progress-step.is-done { color: var(--muted); }
+    .progress-step.is-done i { color: var(--bg); background: var(--lime); border-color: var(--lime); }
+    .progress-step.is-current { color: white; }
+    .progress-step.is-current i { border-color: var(--pink); box-shadow: 0 0 0 4px rgba(238,60,154,.13); }
+    .aside-foot { margin-top: auto; padding-top: 34px; color: #776b7c; font-size: .65rem; line-height: 1.55; }
+
+    .quiz-panel { min-height: 600px; padding: clamp(28px, 5vw, 58px); display: flex; flex-direction: column; }
+    .quiz-topline { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 34px; }
+    .question-number { color: var(--pink); font-size: .72rem; font-weight: 950; letter-spacing: .13em; }
+    .question-percent { color: var(--muted); font-size: .68rem; font-weight: 800; }
+    .question-title {
+      max-width: 790px;
+      margin-bottom: 33px;
+      font-size: clamp(1.75rem, 4vw, 3.15rem);
+      line-height: 1.22;
+      letter-spacing: -.05em;
+      font-weight: 930;
+      word-break: keep-all;
+    }
+    .answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .answer-button {
+      min-height: 112px;
+      padding: 19px;
+      display: grid;
+      grid-template-columns: 35px 1fr;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.025);
+      cursor: pointer;
+      text-align: left;
+      transition: transform .2s var(--ease), border-color .2s ease, background .2s ease;
+    }
+    .answer-button:hover { transform: translateY(-3px); border-color: rgba(238,60,154,.65); background: rgba(238,60,154,.075); }
+    .answer-button.is-selected { border-color: var(--pink); background: rgba(238,60,154,.13); }
+    .answer-letter { width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--muted); font-size: .7rem; font-weight: 950; }
+    .answer-text { font-size: .9rem; font-weight: 780; line-height: 1.55; word-break: keep-all; }
+    .quiz-bottom { margin-top: auto; padding-top: 28px; display: flex; justify-content: space-between; align-items: center; }
+    .text-button { padding: 8px 0; color: var(--muted); background: transparent; font-size: .8rem; }
+    .text-button:hover { color: white; }
+    .auto-note { color: #786d7c; font-size: .65rem; }
+
+    .result-wrap { max-width: 1040px; margin: 0 auto; }
+    .result-masthead {
+      position: relative;
+      padding: clamp(30px, 6vw, 64px);
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 83% 15%, rgba(238,60,154,.24), transparent 34%),
+        linear-gradient(135deg, rgba(35,23,47,.98), rgba(22,14,31,.98));
+      overflow: hidden;
+    }
+    .result-masthead::after {
+      content: "";
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      right: -170px;
+      bottom: -240px;
+      border: 1px solid rgba(199,240,75,.35);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(199,240,75,.025), 0 0 0 110px rgba(199,240,75,.018);
+    }
+    .result-overline { margin-bottom: 25px; color: var(--lime); font-size: .7rem; font-weight: 950; letter-spacing: .15em; }
+    .pair-code { position: relative; z-index: 1; display: flex; align-items: center; gap: clamp(15px, 3vw, 34px); margin-bottom: 24px; }
+    .pair-code span { font-size: clamp(3.8rem, 10vw, 8.7rem); line-height: .82; letter-spacing: -.08em; font-weight: 950; }
+    .pair-code i { color: var(--pink); font-size: clamp(1.9rem, 5vw, 3.6rem); font-style: normal; }
+    .result-title { position: relative; z-index: 1; margin-bottom: 14px; font-size: clamp(1.55rem, 4vw, 2.75rem); letter-spacing: -.045em; }
+    .result-lead { position: relative; z-index: 1; max-width: 720px; margin: 0; color: var(--muted); line-height: 1.78; word-break: keep-all; }
+
+    .result-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; margin-top: 18px; }
+    .result-card {
+      padding: clamp(24px, 4vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(27,18,37,.8);
+    }
+    .card-label { margin-bottom: 18px; color: var(--pink); font-size: .68rem; font-weight: 950; letter-spacing: .14em; }
+    .profile-head { display: flex; align-items: center; gap: 17px; margin-bottom: 21px; }
+    .profile-monogram { flex: 0 0 auto; width: 64px; height: 64px; display: grid; place-items: center; color: var(--bg); background: var(--profile-color, var(--lime)); border-radius: 18px; font-size: .92rem; font-weight: 950; transform: rotate(-4deg); }
+    .profile-head h3 { margin: 0 0 5px; font-size: 1.35rem; letter-spacing: -.035em; }
+    .profile-head p { margin: 0; color: var(--muted); font-size: .79rem; }
+    .profile-summary { margin: 0; color: #d6ccd8; line-height: 1.75; word-break: keep-all; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+    .tag { padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); font-size: .68rem; font-weight: 800; }
+
+    .axis-list { display: grid; gap: 18px; }
+    .axis-row-head { display: flex; justify-content: space-between; gap: 14px; margin-bottom: 8px; font-size: .72rem; font-weight: 850; }
+    .axis-row-head span:last-child { color: var(--muted); }
+    .axis-track { position: relative; height: 7px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.08); }
+    .axis-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--pink), var(--violet)); }
+
+    .full-card { grid-column: 1 / -1; }
+    .insight-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .insight-item { min-height: 150px; padding: 18px; border: 1px solid var(--line); border-radius: 17px; background: rgba(255,255,255,.025); }
+    .insight-axis { display: block; margin-bottom: 18px; color: var(--lime); font-size: .65rem; font-weight: 950; letter-spacing: .1em; }
+    .insight-item p { margin: 0; color: #d2c7d5; font-size: .77rem; line-height: 1.65; word-break: keep-all; }
+
+    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .guide-item { padding: 20px; border-radius: 18px; background: var(--panel-2); }
+    .guide-icon { width: 33px; height: 33px; display: grid; place-items: center; margin-bottom: 15px; border: 1px solid var(--line-strong); border-radius: 10px; font-size: .83rem; }
+    .guide-item h4 { margin-bottom: 9px; font-size: .88rem; }
+    .guide-item p, .guide-item li { color: var(--muted); font-size: .75rem; line-height: 1.65; word-break: keep-all; }
+    .guide-item ul { margin: 0; padding-left: 17px; }
+    .guide-item p { margin-bottom: 0; }
+
+    .runner-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .runner { display: flex; align-items: center; gap: 14px; padding: 17px; border: 1px solid var(--line); border-radius: 16px; }
+    .runner-rank { flex: 0 0 auto; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: rgba(255,255,255,.06); color: var(--muted); font-size: .66rem; font-weight: 950; }
+    .runner b { display: block; margin-bottom: 4px; font-size: .86rem; }
+    .runner small { display: block; color: var(--muted); font-size: .68rem; line-height: 1.4; }
+
+    .result-actions { display: flex; justify-content: center; gap: 11px; margin-top: 28px; flex-wrap: wrap; }
+    .outline-button { min-height: 54px; padding: 0 23px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; }
+    .outline-button:hover { transform: translateY(-2px); background: rgba(255,255,255,.06); }
+    .result-note { max-width: 700px; margin: 20px auto 0; color: #756a79; font-size: .66rem; line-height: 1.6; text-align: center; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 30;
+      padding: 12px 18px;
+      color: var(--bg);
+      background: var(--lime);
+      border-radius: 999px;
+      font-size: .76rem;
+      font-weight: 900;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 15px);
+      transition: .25s var(--ease);
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    @keyframes reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .orbit-card { min-height: 450px; max-width: 520px; width: 100%; margin: -15px auto 0; }
+      .type-groups { grid-template-columns: 1fr; }
+      .quiz-layout { grid-template-columns: 1fr; }
+      .quiz-aside { display: block; padding: 18px 22px; }
+      .my-type-display { display: inline; margin-right: 10px; font-size: 1.45rem; }
+      .my-type-caption { display: inline; }
+      .progress-list, .aside-foot, .aside-label { display: none; }
+      .quiz-panel { min-height: auto; }
+      .result-grid { grid-template-columns: 1fr; }
+      .full-card { grid-column: auto; }
+      .insight-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 650px) {
+      .site-header, .app { width: min(100% - 24px, 1180px); }
+      .site-header { height: 68px; }
+      .app { min-height: calc(100vh - 68px); padding: 36px 0 55px; }
+      .header-meta { font-size: .57rem; letter-spacing: .08em; }
+      .logo-mark { width: 34px; height: 34px; }
+      .hero-copy h1 { font-size: clamp(3.1rem, 16vw, 5rem); }
+      .method-row { grid-template-columns: 1fr; }
+      .method-item { display: flex; align-items: center; gap: 13px; }
+      .method-no { margin: 0; }
+      .orbit-card { min-height: 385px; transform: scale(.9); }
+      .orbit-card::before { width: 330px; height: 330px; }
+      .orbit-card::after { width: 220px; height: 220px; }
+      .core { width: 145px; }
+      .type-float { min-width: 104px; padding: 11px 13px; }
+      .type-float.one { left: -2%; }
+      .type-float.two { right: -2%; }
+      .section-head { align-items: start; flex-direction: column; }
+      .type-group { padding: 16px; }
+      .type-grid { grid-template-columns: 1fr 1fr; }
+      .type-button { min-height: 76px; }
+      .selection-footer { align-items: stretch; flex-direction: column; }
+      .selection-footer .primary-button { width: 100%; }
+      .quiz-aside { border-radius: 18px; }
+      .quiz-panel { padding: 25px 18px; border-radius: 21px; }
+      .question-title { font-size: 1.68rem; }
+      .answer-grid { grid-template-columns: 1fr; }
+      .answer-button { min-height: 82px; }
+      .auto-note { display: none; }
+      .result-masthead { padding: 29px 22px; border-radius: 23px; }
+      .pair-code { gap: 14px; }
+      .pair-code span { font-size: clamp(3.1rem, 17vw, 5.2rem); }
+      .result-card { padding: 22px 18px; border-radius: 20px; }
+      .insight-grid, .guide-grid, .runner-list { grid-template-columns: 1fr; }
+      .insight-item { min-height: auto; }
+      .result-actions { align-items: stretch; flex-direction: column; }
+      .result-actions button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient a" aria-hidden="true"></div>
+  <div class="ambient b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="logo" href="#" id="logoButton" aria-label="처음 화면으로">
+      <span class="logo-mark">16</span>
+      <span>TYPE MATCH</span>
+    </a>
+    <div class="header-meta"><span class="live-dot"></span> MBTI LOVE PROFILING</div>
+  </header>
+
+  <main class="app">
+    <section id="welcomeScreen" class="screen is-active" aria-labelledby="welcomeTitle">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Relationship profiling test</p>
+          <h1 id="welcomeTitle">나와 맞는 사람은<br><em>관계의 리듬</em>으로 찾는다.</h1>
+          <p class="hero-lead">내 MBTI와 7가지 연애 상황을 함께 분석해요. 막연한 ‘찰떡궁합’ 대신, 내가 실제로 편안함과 설렘을 느끼는 이상형 MBTI를 16가지 중 추천합니다.</p>
+          <div class="hero-actions">
+            <button id="openTypesButton" class="primary-button" type="button">내 이상형 분석 시작하기 →</button>
+            <span class="hero-mini">약 2분 · 16가지 맞춤 결과<br>별도 가입 없이 바로 시작</span>
+          </div>
+          <div class="method-row" aria-label="테스트 진행 방식">
+            <div class="method-item"><span class="method-no">STEP 01</span><strong>나의 MBTI</strong></div>
+            <div class="method-item"><span class="method-no">STEP 02</span><strong>7개 연애 상황</strong></div>
+            <div class="method-item"><span class="method-no">STEP 03</span><strong>맞춤 이상형 분석</strong></div>
+          </div>
+        </div>
+
+        <div class="orbit-card" aria-hidden="true">
+          <div class="core"></div>
+          <div class="type-float one"><b>E · I</b><span>ENERGY</span></div>
+          <div class="type-float two"><b>S · N</b><span>CONVERSATION</span></div>
+          <div class="type-float three"><b>T · F</b><span>CARE STYLE</span></div>
+          <div class="type-float four"><b>J · P</b><span>RELATIONSHIP PACE</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="typeScreen" class="screen" aria-labelledby="typeTitle">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Step 01 · My type</p>
+          <h2 id="typeTitle">먼저, 나의 MBTI를<br>선택해 주세요.</h2>
+          <p>내 성향은 기본 궁합에, 이후 답변은 원하는 관계 방식에 반영됩니다.</p>
+        </div>
+        <span class="selection-count">SELECT 1 OF 16</span>
+      </div>
+
+      <div id="typeGroups" class="type-groups"></div>
+
+      <div class="selection-footer">
+        <div id="selectedReadout" class="selected-readout">아직 선택하지 않았어요.</div>
+        <button id="confirmTypeButton" class="primary-button" type="button" disabled>이 MBTI로 시작하기 →</button>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen" aria-labelledby="questionTitle">
+      <div class="quiz-layout">
+        <aside class="quiz-aside" aria-label="테스트 진행 정보">
+          <span class="aside-label">MY BASE TYPE</span>
+          <div id="asideType" class="my-type-display">INFP</div>
+          <div id="asideCaption" class="my-type-caption"></div>
+          <div id="progressList" class="progress-list"></div>
+          <p class="aside-foot">정답은 없어요. 실제 연애에서 더 편안할 것 같은 장면을 선택해 주세요.</p>
+        </aside>
+
+        <div class="quiz-panel">
+          <div class="quiz-topline">
+            <span id="questionNumber" class="question-number">QUESTION 01 / 07</span>
+            <span id="questionPercent" class="question-percent">0% COMPLETE</span>
+          </div>
+          <h2 id="questionTitle" class="question-title" tabindex="-1"></h2>
+          <div id="answerGrid" class="answer-grid"></div>
+          <div class="quiz-bottom">
+            <button id="quizBackButton" class="text-button" type="button">← 이전으로</button>
+            <span class="auto-note">선택하면 자동으로 다음 질문으로 이동해요.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen" aria-labelledby="resultTitle">
+      <div class="result-wrap">
+        <div class="result-masthead">
+          <p id="resultOverline" class="result-overline">YOUR PERSONAL MATCH</p>
+          <div class="pair-code"><span id="myResultType">INFP</span><i>×</i><span id="idealResultType">ENFJ</span></div>
+          <h2 id="resultTitle" class="result-title" tabindex="-1"></h2>
+          <p id="resultLead" class="result-lead"></p>
+        </div>
+
+        <div class="result-grid">
+          <article class="result-card">
+            <p class="card-label">01 · RECOMMENDED PROFILE</p>
+            <div class="profile-head">
+              <div id="profileMonogram" class="profile-monogram">ENFJ</div>
+              <div>
+                <h3 id="profileName"></h3>
+                <p id="profileRole"></p>
+              </div>
+            </div>
+            <p id="profileSummary" class="profile-summary"></p>
+            <div id="profileTags" class="tag-row"></div>
+          </article>
+
+          <article class="result-card">
+            <p class="card-label">02 · YOUR IDEAL AXES</p>
+            <div id="axisList" class="axis-list"></div>
+          </article>
+
+          <article class="result-card full-card">
+            <p class="card-label">03 · WHY YOU MATCH</p>
+            <div id="insightGrid" class="insight-grid"></div>
+          </article>
+
+          <article class="result-card full-card">
+            <p class="card-label">04 · RELATIONSHIP GUIDE</p>
+            <div class="guide-grid">
+              <div class="guide-item">
+                <span class="guide-icon">✓</span>
+                <h4>이런 모습에 끌려요</h4>
+                <ul id="strengthList"></ul>
+              </div>
+              <div class="guide-item">
+                <span class="guide-icon">!</span>
+                <h4>갈등 시 주의점</h4>
+                <p id="watchText"></p>
+              </div>
+              <div class="guide-item">
+                <span class="guide-icon">↗</span>
+                <h4>추천 데이트</h4>
+                <p id="dateText"></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="result-card full-card">
+            <p class="card-label">05 · ALSO A GOOD MATCH</p>
+            <div id="runnerList" class="runner-list"></div>
+          </article>
+        </div>
+
+        <div class="result-actions">
+          <button id="shareButton" class="primary-button" type="button">결과 복사하기</button>
+          <button id="restartButton" class="outline-button" type="button">다시 테스트하기</button>
+          <button id="changeTypeButton" class="outline-button" type="button">MBTI만 바꾸기</button>
+        </div>
+        <p class="result-note">MBTI는 사람을 단정하는 진단 도구가 아니며, 실제 궁합은 가치관·소통 방식·생활 환경에 따라 달라집니다. 이 결과는 재미와 자기이해를 위한 관계 성향 콘텐츠입니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const API_BASE = "https://type-match-16.sujeonghan030.chatgpt.site";
+    const TYPE_GROUPS = [
+      { name: "분석형", code: "NT · ANALYSTS", color: "violet", types: ["INTJ", "INTP", "ENTJ", "ENTP"] },
+      { name: "외교형", code: "NF · DIPLOMATS", color: "green", types: ["INFJ", "INFP", "ENFJ", "ENFP"] },
+      { name: "관리자형", code: "SJ · SENTINELS", color: "blue", types: ["ISTJ", "ISFJ", "ESTJ", "ESFJ"] },
+      { name: "탐험가형", code: "SP · EXPLORERS", color: "yellow", types: ["ISTP", "ISFP", "ESTP", "ESFP"] }
+    ];
+
+    const TYPE_CAPTIONS = {
+      ISTJ: "기준이 분명한 신뢰형", ISFJ: "세심한 배려형", INFJ: "깊이 있는 통찰형", INTJ: "미래를 설계하는 전략형",
+      ISTP: "담백한 해결형", ISFP: "조용한 감성형", INFP: "진심을 중시하는 낭만형", INTP: "호기심 많은 탐구형",
+      ESTP: "과감한 행동형", ESFP: "밝은 표현형", ENFP: "가능성을 보는 영감형", ENTP: "재치 있는 아이디어형",
+      ESTJ: "분명한 책임형", ESFJ: "따뜻한 케어형", ENFJ: "성장을 돕는 응원형", ENTJ: "목표 지향 리더형"
+    };
+
+    const TYPE_COLORS = {
+      ISTJ: "#86b9e8", ISFJ: "#8fd1ee", INFJ: "#70d8aa", INTJ: "#9c7cff",
+      ISTP: "#edce62", ISFP: "#f0d77b", INFP: "#94e0b6", INTP: "#b39aff",
+      ESTP: "#f1c94d", ESFP: "#ffd66a", ENFP: "#78dda9", ENTP: "#a989ff",
+      ESTJ: "#74aee3", ESFJ: "#79c3ea", ENFJ: "#5fd49d", ENTJ: "#8f6aff"
+    };
+
+    const PROFILES = {
+      ISTJ: { name: "조용한 약속 수호자", role: "CONSISTENT REALIST", summary: "말보다 꾸준한 행동으로 마음을 증명하는 사람. 정해진 약속과 관계의 기준을 가볍게 넘기지 않아, 함께할수록 신뢰가 단단해지는 이상형이에요.", tags: ["일관성", "책임감", "현실적인 배려"], strengths: ["연락과 약속의 기준이 일정해요", "필요한 순간에 현실적인 도움을 줘요", "관계를 오래 지키려는 책임감이 있어요"], watch: "표현이 담백해 애정이 부족하다고 느낄 수 있어요. 원하는 표현을 추측하게 하기보다 구체적으로 말하는 것이 좋아요.", date: "미리 예약한 전시와 맛집처럼 동선이 안정적이고 대화할 여유가 있는 데이트." },
+      ISFJ: { name: "세심한 마음 기록가", role: "GENTLE CAREGIVER", summary: "내가 무심코 말한 취향과 컨디션까지 기억해주는 사람. 과한 이벤트보다 일상의 작은 돌봄으로 편안한 사랑을 만들어주는 이상형이에요.", tags: ["세심함", "안정감", "따뜻한 돌봄"], strengths: ["사소한 취향과 기분 변화를 잘 기억해요", "말과 행동에서 다정함이 꾸준해요", "둘만의 편안한 일상을 소중히 여겨요"], watch: "서로 배려하느라 속마음을 늦게 꺼낼 수 있어요. 괜찮다고 넘기기 전에 작은 서운함부터 말해보세요.", date: "좋아하는 메뉴를 함께 만들고 오래된 영화를 보는 포근한 집데이트." },
+      INFJ: { name: "마음의 결을 읽는 통찰가", role: "DEEP CONNECTION MAKER", summary: "겉으로 드러난 말보다 그 안의 감정과 의미를 이해하려는 사람. 가치관과 미래에 관한 깊은 대화로 정서적 연결을 만드는 이상형이에요.", tags: ["공감", "깊은 대화", "진정성"], strengths: ["감정을 판단하기보다 의미를 이해하려 해요", "관계의 방향을 진지하게 고민해요", "둘만의 깊은 대화를 소중히 여겨요"], watch: "상대 마음을 너무 깊게 추측하면 오해가 생길 수 있어요. 해석보다 직접 확인하는 질문이 관계를 가볍게 해줘요.", date: "조용한 독립서점과 카페를 이어가며 서로의 생각을 천천히 나누는 데이트." },
+      INTJ: { name: "미래를 함께 설계하는 전략가", role: "VISIONARY PARTNER", summary: "감정에만 머물지 않고 둘의 미래와 현실적인 방법까지 함께 설계하는 사람. 서로의 독립성과 목표를 존중하며 오래 갈 구조를 만드는 이상형이에요.", tags: ["독립성", "미래 설계", "신뢰"], strengths: ["관계의 문제를 구조적으로 해결해요", "당신의 목표와 혼자만의 시간을 존중해요", "한번 정한 관계에 깊게 몰입해요"], watch: "해결책이 감정보다 먼저 나오면 차갑게 느껴질 수 있어요. 조언 전에 공감이 필요한 순간인지 확인해 보세요.", date: "취향이 분명한 전시를 본 뒤 앞으로 해보고 싶은 일을 이야기하는 데이트." },
+      ISTP: { name: "담백한 현실 해결사", role: "CALM PROBLEM SOLVER", summary: "말을 과하게 꾸미기보다 필요한 순간 행동으로 돕는 사람. 서로를 구속하지 않으면서도 위기에는 믿고 기댈 수 있는 이상형이에요.", tags: ["독립성", "침착함", "실용적인 도움"], strengths: ["감정적인 상황에서도 침착함을 유지해요", "각자의 시간과 경계를 존중해요", "필요할 때 빠르게 문제를 해결해요"], watch: "혼자 정리하는 시간이 길어지면 회피로 보일 수 있어요. 대화를 미루더라도 언제 다시 이야기할지 약속하는 게 좋아요.", date: "드라이브나 공방 체험처럼 말과 활동이 자연스럽게 섞이는 데이트." },
+      ISFP: { name: "취향을 나누는 감성 큐레이터", role: "SENSITIVE ROMANTIC", summary: "말로 정의하기 어려운 분위기와 감정을 섬세하게 느끼는 사람. 서로의 취향을 존중하고 부담 없는 다정함으로 사랑을 표현하는 이상형이에요.", tags: ["감수성", "자유로움", "부드러운 표현"], strengths: ["내 취향과 감정을 있는 그대로 존중해요", "작은 순간을 특별하게 만드는 감각이 있어요", "강요하지 않는 부드러운 배려를 해요"], watch: "갈등을 피하려고 마음을 숨기면 갑자기 거리가 멀어질 수 있어요. 불편함을 작을 때 표현하는 연습이 필요해요.", date: "사진을 찍으며 골목을 걷고 취향에 맞는 작은 공간을 발견하는 데이트." },
+      INFP: { name: "진심을 오래 간직하는 낭만가", role: "AUTHENTIC DREAMER", summary: "겉으로 보이는 조건보다 진심과 관계의 의미를 중요하게 여기는 사람. 나다운 모습을 안전하게 보여줄 수 있는 깊고 따뜻한 사랑을 만드는 이상형이에요.", tags: ["진정성", "낭만", "가치관"], strengths: ["감정과 가치관을 섬세하게 존중해요", "둘만의 의미 있는 추억을 잘 만들어요", "있는 그대로의 모습을 받아들여요"], watch: "마음속 기대가 커지면 현실과의 차이에 실망할 수 있어요. 원하는 관계 모습을 구체적인 행동으로 합의해 보세요.", date: "서점에서 서로에게 책을 골라주고 조용한 카페에서 긴 편지를 읽는 데이트." },
+      INTP: { name: "대화할수록 빠져드는 탐구자", role: "CURIOUS THINKING MATE", summary: "당연한 것도 새롭게 질문하며 대화의 세계를 넓혀주는 사람. 감정적인 압박 없이 서로의 생각과 독립성을 존중하는 이상형이에요.", tags: ["호기심", "지적 대화", "자율성"], strengths: ["새로운 관점과 질문으로 대화를 확장해요", "서로 다른 생각을 흥미롭게 받아들여요", "각자의 몰입과 혼자 있는 시간을 존중해요"], watch: "감정을 분석 대상으로만 다루면 거리감이 생길 수 있어요. 정답을 찾기 전 상대 감정을 먼저 확인해 주세요.", date: "과학관이나 독특한 전시를 본 뒤 엉뚱한 주제로 끝없이 이야기하는 데이트." },
+      ESTP: { name: "일상을 깨우는 액션 메이커", role: "BOLD EXPERIENCE MAKER", summary: "생각만 하기보다 바로 움직여 평범한 하루를 사건으로 만드는 사람. 유쾌한 에너지와 솔직한 표현으로 연애에 생동감을 주는 이상형이에요.", tags: ["행동력", "유쾌함", "현재의 즐거움"], strengths: ["망설이는 순간 먼저 행동으로 이끌어줘요", "솔직하고 시원하게 마음을 표현해요", "새로운 경험을 함께 만드는 데 능숙해요"], watch: "빠른 해결과 즉흥성이 상대에게는 가볍게 느껴질 수 있어요. 중요한 약속만큼은 말로 분명히 확인하세요.", date: "당일 떠나는 근교 여행이나 몸을 움직이는 액티비티 중심의 데이트." },
+      ESFP: { name: "애정을 아끼지 않는 햇살", role: "WARM MOOD MAKER", summary: "좋아하는 마음을 숨기지 않고 말과 표정, 행동으로 풍성하게 보여주는 사람. 함께 있는 순간을 즐겁게 만들며 정서적 온도를 높여주는 이상형이에요.", tags: ["표현력", "친근함", "즐거운 에너지"], strengths: ["좋아하는 마음을 알아보기 쉽게 표현해요", "분위기를 밝게 전환하는 힘이 있어요", "함께한 순간을 즐겁게 기억하게 해줘요"], watch: "분위기를 먼저 풀다 중요한 문제가 넘어갈 수 있어요. 웃음 뒤에 해결해야 할 핵심도 함께 확인하세요.", date: "공연이나 축제를 즐긴 뒤 사진과 맛있는 음식으로 하루를 마무리하는 데이트." },
+      ENFP: { name: "설렘을 키우는 영감 충전소", role: "INSPIRING EXPLORER", summary: "내 안의 가능성을 발견하고 새로운 세계로 데려가는 사람. 자유로운 대화와 풍부한 표현으로 관계에 설렘과 성장감을 동시에 주는 이상형이에요.", tags: ["영감", "표현", "새로운 가능성"], strengths: ["당신의 가능성과 장점을 적극적으로 발견해요", "감정과 애정을 생생하게 표현해요", "새로운 경험과 대화를 끊임없이 제안해요"], watch: "아이디어와 감정의 속도가 빨라 약속이 흐려질 수 있어요. 중요한 일정과 기준은 간단히 기록해 두세요.", date: "계획의 절반만 정하고 흥미로운 공간을 즉흥적으로 이어가는 데이트." },
+      ENTP: { name: "지루할 틈 없는 티키타카", role: "PLAYFUL IDEA SPARK", summary: "뻔한 대답 대신 새로운 관점과 재치 있는 대화로 자극을 주는 사람. 연인인 동시에 가장 재미있는 토론 상대가 되어주는 이상형이에요.", tags: ["티키타카", "재치", "새로운 관점"], strengths: ["대화에 유머와 예상 밖의 관점을 더해요", "새로운 시도를 두려워하지 않아요", "상대를 독립적인 한 사람으로 존중해요"], watch: "재미로 시작한 토론이 감정 싸움이 될 수 있어요. 상대가 공감을 원하는 순간에는 논쟁을 잠시 멈추세요.", date: "팝업스토어나 이색 전시를 돌며 서로의 취향을 유쾌하게 평가하는 데이트." },
+      ESTJ: { name: "관계를 지탱하는 든든한 리더", role: "RELIABLE ORGANIZER", summary: "말한 계획을 실제 행동으로 옮기고 관계의 현실적인 기반을 만드는 사람. 분명한 태도와 책임감으로 안정적인 미래를 보여주는 이상형이에요.", tags: ["책임감", "추진력", "분명한 태도"], strengths: ["애매하게 미루지 않고 관계의 방향을 정해요", "계획과 약속을 실제 행동으로 옮겨요", "필요한 순간 든든하게 앞장서요"], watch: "빠른 판단과 분명한 기준이 통제로 느껴질 수 있어요. 결정 전에 서로의 방식과 속도를 충분히 물어보세요.", date: "맛집과 활동을 효율적으로 연결한 완성도 높은 하루 코스 데이트." },
+      ESFJ: { name: "사랑을 행동으로 보여주는 케어러", role: "DEVOTED HEART KEEPER", summary: "상대가 사랑받고 있다는 사실을 일상에서 자주 확인시켜주는 사람. 관계를 적극적으로 돌보고 둘의 소중한 순간을 꼼꼼히 챙기는 이상형이에요.", tags: ["애정 표현", "세심한 케어", "관계 중심"], strengths: ["기념일과 중요한 순간을 세심하게 챙겨요", "필요한 애정 표현을 아끼지 않아요", "관계를 혼자 두지 않고 적극적으로 돌봐요"], watch: "서로의 반응을 지나치게 확인하면 부담이 될 수 있어요. 애정의 크기와 연락 횟수를 동일하게 보지 않는 것이 좋아요.", date: "서로 좋아하는 음식을 먹고 작은 선물이나 사진으로 추억을 남기는 데이트." },
+      ENFJ: { name: "서로의 성장을 돕는 응원가", role: "EMPATHIC GROWTH PARTNER", summary: "내 감정을 잘 읽으면서도 더 나은 방향으로 나아갈 힘을 주는 사람. 따뜻한 공감과 적극적인 표현으로 관계와 개인의 성장을 함께 챙기는 이상형이에요.", tags: ["공감", "응원", "관계의 성장"], strengths: ["말하지 못한 감정까지 세심하게 살펴요", "당신의 목표와 가능성을 적극적으로 응원해요", "관계의 문제를 함께 풀어가려는 의지가 커요"], watch: "서로를 위해 애쓰다 한쪽이 감정까지 책임질 수 있어요. 각자 해결해야 할 영역과 도움의 범위를 구분하세요.", date: "함께 배우는 클래스 후 서로의 계획과 요즘 고민을 나누는 데이트." },
+      ENTJ: { name: "미래를 현실로 만드는 리더", role: "AMBITIOUS LIFE PARTNER", summary: "둘의 가능성을 구체적인 계획과 행동으로 연결하는 사람. 각자의 목표를 존중하면서도 더 큰 미래를 함께 만들고 싶은 이상형이에요.", tags: ["목표", "추진력", "상호 성장"], strengths: ["관계의 미래를 구체적으로 설계해요", "당신의 목표를 실질적인 행동으로 지원해요", "문제가 생기면 회피하지 않고 해결하려 해요"], watch: "효율과 해결을 우선하면 감정이 뒤로 밀릴 수 있어요. 결론 전에 서로의 마음을 충분히 듣는 시간을 만드세요.", date: "새로운 공간을 경험하고 앞으로 이루고 싶은 목표를 구체적으로 나누는 데이트." }
+    };
+
+    const QUESTIONS = [
+      { title: "지친 한 주가 끝난 금요일 밤, 연인이 제안해줬으면 하는 데이트는?", answers: [
+        { text: "사람 많은 신상 공간으로 나가 즉흥적으로 놀기", w: { E:3, P:2, S:1 } },
+        { text: "둘만 있는 편안한 공간에서 영화와 야식 즐기기", w: { I:3, J:2, S:1 } },
+        { text: "조용한 전시를 보고 카페에서 깊은 대화 나누기", w: { I:2, N:3, F:1 } },
+        { text: "미리 정한 근교 코스를 알차게 돌고 돌아오기", w: { E:1, J:3, S:2 } }
+      ]},
+      { title: "나에게 가장 안정감을 주는 연락 방식은?", answers: [
+        { text: "사진과 농담을 수시로 주고받는 빠른 티키타카", w: { E:2, F:2, P:2 } },
+        { text: "바빠도 정해진 시간에는 꼭 안부를 묻는 꾸준함", w: { I:1, J:3, F:2 } },
+        { text: "횟수보다 서로의 생각을 깊이 나누는 긴 대화", w: { I:2, N:3, F:1 } },
+        { text: "필요한 내용과 해결책을 분명하게 공유하는 연락", w: { T:3, J:2, I:1 } }
+      ]},
+      { title: "서운한 일이 생겼을 때, 상대가 가장 먼저 해줬으면 하는 행동은?", answers: [
+        { text: "내 감정을 충분히 공감하고 편하게 말하도록 기다려주기", w: { F:3, I:1, P:2 } },
+        { text: "문제의 원인을 정리하고 다시 생기지 않을 방법 찾기", w: { T:3, J:2, S:1 } },
+        { text: "잠깐 각자 생각한 뒤 차분하게 다시 이야기하기", w: { I:2, T:1, P:2, F:1 } },
+        { text: "피하지 않고 바로 만나 솔직하게 풀어버리기", w: { E:2, F:2, J:2 } }
+      ]},
+      { title: "둘이 여행을 준비할 때 가장 마음이 편한 방식은?", answers: [
+        { text: "숙소와 이동, 맛집까지 미리 예약한 확실한 계획", w: { J:3, S:2, T:1 } },
+        { text: "큰 방향만 정하고 그날 기분에 따라 움직이기", w: { P:3, N:2, F:1 } },
+        { text: "아예 현지에서 즉흥적으로 재밌는 곳을 발견하기", w: { P:3, E:2, S:1 } },
+        { text: "서로 하고 싶은 것을 나눠 번갈아 코스 정하기", w: { J:1, P:1, F:2, I:1, N:1 } }
+      ]},
+      { title: "처음 만난 사람에게 가장 강하게 끌리는 순간은?", answers: [
+        { text: "낯선 자리에서도 분위기를 밝게 이끌고 표현할 때", w: { E:3, F:2, P:1 } },
+        { text: "말을 많이 하지 않아도 내 이야기를 세심하게 들을 때", w: { I:3, F:2, J:1 } },
+        { text: "복잡한 상황을 침착하고 능숙하게 해결할 때", w: { T:3, J:2, S:1 } },
+        { text: "남들과 다른 취향과 독특한 생각을 보여줄 때", w: { N:3, P:2, I:1 } }
+      ]},
+      { title: "연인과 미래를 이야기할 때 가장 중요하게 느껴지는 것은?", answers: [
+        { text: "돈과 생활 방식까지 포함한 구체적이고 현실적인 계획", w: { J:3, S:2, T:1 } },
+        { text: "평범한 날에도 서로를 돌보는 안정적인 일상", w: { F:3, S:2, J:1 } },
+        { text: "각자가 꿈꾸는 삶과 앞으로의 가능성에 관한 대화", w: { N:3, F:2, P:1 } },
+        { text: "연애 중에도 각자의 목표와 혼자만의 시간을 지키기", w: { I:2, N:2, T:1, P:1 } }
+      ]},
+      { title: "내 이상형에게 반드시 있었으면 하는 단 하나의 매력은?", answers: [
+        { text: "함께 있으면 어떤 순간도 재미있어지는 에너지", w: { E:2, P:2, N:1, F:1 } },
+        { text: "기분에 따라 달라지지 않는 태도와 신뢰", w: { J:3, S:1, I:1, T:1 } },
+        { text: "내 마음을 안전하게 꺼낼 수 있는 공감 능력", w: { F:3, N:1, I:1, J:1 } },
+        { text: "서로의 세계를 존중하게 만드는 지성과 독립성", w: { T:3, I:1, N:2 } }
+      ]}
+    ];
+
+    const AXES = [
+      { a: "E", b: "I", label: "관계 에너지" },
+      { a: "S", b: "N", label: "대화와 인식" },
+      { a: "T", b: "F", label: "위로와 판단" },
+      { a: "J", b: "P", label: "관계의 리듬" }
+    ];
+
+    const state = { myType: null, current: 0, answers: Array(QUESTIONS.length).fill(null), locked: false, ranking: [], currentResultId: null };
+    const screens = [...document.querySelectorAll(".screen")];
+    const typeGroups = document.querySelector("#typeGroups");
+    const selectedReadout = document.querySelector("#selectedReadout");
+    const confirmTypeButton = document.querySelector("#confirmTypeButton");
+    const questionTitle = document.querySelector("#questionTitle");
+    const answerGrid = document.querySelector("#answerGrid");
+    const toast = document.querySelector("#toast");
+
+    function showScreen(id) {
+      screens.forEach(screen => screen.classList.toggle("is-active", screen.id === id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildTypePicker() {
+      typeGroups.replaceChildren(...TYPE_GROUPS.map(group => {
+        const section = document.createElement("section");
+        section.className = "type-group";
+        section.dataset.color = group.color;
+        section.innerHTML = `<div class="group-head"><strong>${group.name}</strong><span>${group.code}</span></div><div class="type-grid"></div>`;
+        const grid = section.querySelector(".type-grid");
+        grid.replaceChildren(...group.types.map(type => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "type-button";
+          button.dataset.type = type;
+          button.innerHTML = `<strong>${type}</strong><small>${TYPE_CAPTIONS[type]}</small>`;
+          button.addEventListener("click", () => selectMyType(type));
+          return button;
+        }));
+        return section;
+      }));
+    }
+
+    function selectMyType(type) {
+      state.myType = type;
+      document.querySelectorAll(".type-button").forEach(button => button.classList.toggle("is-selected", button.dataset.type === type));
+      selectedReadout.innerHTML = `선택한 유형 · <b>${type}</b> ${TYPE_CAPTIONS[type]}`;
+      confirmTypeButton.disabled = false;
+    }
+
+    function startQuiz() {
+      if (!state.myType) return;
+      state.current = 0;
+      state.answers.fill(null);
+      state.locked = false;
+      document.querySelector("#asideType").textContent = state.myType;
+      document.querySelector("#asideCaption").textContent = TYPE_CAPTIONS[state.myType];
+      buildProgress();
+      showScreen("quizScreen");
+      renderQuestion();
+    }
+
+    function buildProgress() {
+      const list = document.querySelector("#progressList");
+      list.replaceChildren(...QUESTIONS.map((_, index) => {
+        const item = document.createElement("div");
+        item.className = "progress-step";
+        item.dataset.step = index;
+        item.innerHTML = `<i>${index + 1}</i><span>RELATION SCENE ${String(index + 1).padStart(2, "0")}</span>`;
+        return item;
+      }));
+    }
+
+    function updateProgress() {
+      document.querySelectorAll(".progress-step").forEach((item, index) => {
+        item.classList.toggle("is-done", index < state.current);
+        item.classList.toggle("is-current", index === state.current);
+        if (index < state.current) item.querySelector("i").textContent = "✓";
+        else item.querySelector("i").textContent = String(index + 1);
+      });
+    }
+
+    function renderQuestion() {
+      const question = QUESTIONS[state.current];
+      const currentNumber = state.current + 1;
+      const percent = Math.round((state.current / QUESTIONS.length) * 100);
+      document.querySelector("#questionNumber").textContent = `QUESTION ${String(currentNumber).padStart(2, "0")} / ${String(QUESTIONS.length).padStart(2, "0")}`;
+      document.querySelector("#questionPercent").textContent = `${percent}% COMPLETE`;
+      questionTitle.textContent = question.title;
+      answerGrid.replaceChildren(...question.answers.map((answer, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer-button";
+        if (state.answers[state.current] === index) button.classList.add("is-selected");
+        button.innerHTML = `<span class="answer-letter">${String.fromCharCode(65 + index)}</span><span class="answer-text">${answer.text}</span>`;
+        button.addEventListener("click", () => chooseAnswer(index, button));
+        return button;
+      }));
+      updateProgress();
+      window.setTimeout(() => questionTitle.focus({ preventScroll: true }), 20);
+    }
+
+    function chooseAnswer(index, button) {
+      if (state.locked) return;
+      state.locked = true;
+      state.answers[state.current] = index;
+      document.querySelectorAll(".answer-button").forEach(item => item.classList.remove("is-selected"));
+      button.classList.add("is-selected");
+      window.setTimeout(() => {
+        state.locked = false;
+        if (state.current < QUESTIONS.length - 1) {
+          state.current += 1;
+          renderQuestion();
+        } else {
+          calculateResult();
+        }
+      }, 260);
+    }
+
+    function goQuestionBack() {
+      if (state.locked) return;
+      if (state.current === 0) {
+        showScreen("typeScreen");
+        return;
+      }
+      state.current -= 1;
+      renderQuestion();
+    }
+
+    function getPreferenceTotals() {
+      const totals = { E:0, I:0, S:0, N:0, T:0, F:0, J:0, P:0 };
+      state.answers.forEach((answerIndex, questionIndex) => {
+        if (answerIndex === null) return;
+        Object.entries(QUESTIONS[questionIndex].answers[answerIndex].w).forEach(([letter, value]) => totals[letter] += value);
+      });
+      return totals;
+    }
+
+    function axisShare(totals, a, b) {
+      const sum = totals[a] + totals[b];
+      return sum ? totals[a] / sum : .5;
+    }
+
+    function baseCompatibility(candidate) {
+      const my = state.myType;
+      let score = 0;
+      score += candidate[0] !== my[0] ? 2.4 : 1.2;
+      score += candidate[1] === my[1] ? 2.0 : .7;
+      score += candidate[2] !== my[2] ? 2.2 : 1.1;
+      score += candidate[3] !== my[3] ? 1.8 : 1.0;
+      return score;
+    }
+
+    function scoreCandidate(candidate, totals) {
+      let score = baseCompatibility(candidate);
+      AXES.forEach((axis, index) => {
+        const shareA = axisShare(totals, axis.a, axis.b);
+        const preferred = candidate[index] === axis.a ? shareA : 1 - shareA;
+        score += preferred * 10;
+      });
+      const finalWeights = QUESTIONS.at(-1).answers[state.answers.at(-1)].w;
+      Object.keys(finalWeights).forEach(letter => { if (candidate.includes(letter)) score += finalWeights[letter] * .18; });
+      return score;
+    }
+
+    async function calculateResult() {
+      const totals = getPreferenceTotals();
+      state.ranking = Object.keys(PROFILES)
+        .map(type => ({ type, score: scoreCandidate(type, totals) }))
+        .sort((a, b) => b.score - a.score || a.type.localeCompare(b.type));
+      try {
+        const response = await fetch(`${API_BASE}/api/results`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ myType: state.myType, answers: state.answers })
+        });
+        if (!response.ok) throw new Error("save failed");
+        const saved = await response.json();
+        state.currentResultId = saved.id;
+        const sharedUrl = new URL(location.href);
+        sharedUrl.search = "";
+        sharedUrl.searchParams.set("result", saved.id);
+        history.replaceState({}, "", sharedUrl);
+      } catch {
+        state.currentResultId = null;
+        showToast("결과는 표시됐지만 통계 저장에 실패했어요.");
+      }
+      renderResult(state.ranking[0].type, totals);
+    }
+
+    async function loadSharedResult() {
+      const id = new URLSearchParams(location.search).get("result");
+      if (!id || !/^[a-f0-9]{20}$/.test(id)) return;
+      try {
+        const response = await fetch(`${API_BASE}/api/results/${id}`, { cache: "no-store" });
+        if (!response.ok) throw new Error("load failed");
+        const saved = await response.json();
+        state.myType = saved.myType;
+        state.answers = saved.answers;
+        state.currentResultId = saved.id;
+        const totals = getPreferenceTotals();
+        state.ranking = Object.keys(PROFILES)
+          .map(type => ({ type, score: scoreCandidate(type, totals) }))
+          .sort((a, b) => b.score - a.score || a.type.localeCompare(b.type));
+        const recommended = state.ranking.find(entry => entry.type === saved.idealType);
+        if (recommended) state.ranking = [recommended, ...state.ranking.filter(entry => entry.type !== saved.idealType)];
+        renderResult(saved.idealType, totals);
+      } catch {
+        history.replaceState({}, "", location.pathname);
+        showToast("공유 결과를 불러오지 못했어요.");
+      }
+    }
+
+    function getPairInsights(my, ideal) {
+      const insights = [];
+      if (my[0] === ideal[0]) {
+        insights.push({ axis: "ENERGY · " + ideal[0], text: ideal[0] === "E" ? "둘 다 표현과 활동의 속도가 빨라 관계의 온도가 쉽게 올라가요." : "서로 조용히 쉬는 시간을 이해해 부담 없는 친밀감을 만들어요." });
+      } else {
+        insights.push({ axis: `ENERGY · ${my[0]}↔${ideal[0]}`, text: ideal[0] === "E" ? "이상형의 적극성이 관계에 활기를 더하고, 당신은 그 에너지에 깊이를 보태요." : "이상형의 차분함이 관계의 속도를 조절하고, 당신에게 편안한 쉼을 줘요." });
+      }
+      if (my[1] === ideal[1]) {
+        insights.push({ axis: "VIEW · " + ideal[1], text: ideal[1] === "N" ? "가능성과 의미를 보는 방식이 닮아 깊은 가치관 대화가 자연스러워요." : "현실과 디테일을 보는 기준이 비슷해 일상의 합이 안정적이에요." });
+      } else {
+        insights.push({ axis: `VIEW · ${my[1]}↔${ideal[1]}`, text: ideal[1] === "N" ? "이상형은 익숙한 일상에 새로운 관점과 가능성을 더해줘요." : "이상형은 떠오른 아이디어를 현실적인 경험과 행동으로 연결해줘요." });
+      }
+      if (my[2] === ideal[2]) {
+        insights.push({ axis: "CARE · " + ideal[2], text: ideal[2] === "F" ? "감정을 중요하게 보는 기준이 닮아 정서적 공감이 빠르게 형성돼요." : "문제를 담백하게 바라봐 갈등을 효율적으로 풀기 쉬워요." });
+      } else {
+        insights.push({ axis: `CARE · ${my[2]}↔${ideal[2]}`, text: ideal[2] === "F" ? "이상형이 논리 뒤에 숨은 마음까지 챙겨 관계의 온도를 높여줘요." : "이상형이 감정에 휩쓸린 순간 문제의 구조와 해결 방향을 잡아줘요." });
+      }
+      if (my[3] === ideal[3]) {
+        insights.push({ axis: "PACE · " + ideal[3], text: ideal[3] === "J" ? "약속과 계획의 밀도가 비슷해 안정적인 관계 리듬을 만들어요." : "여유와 즉흥성을 함께 즐겨 연애가 답답한 규칙이 되지 않아요." });
+      } else {
+        insights.push({ axis: `PACE · ${my[3]}↔${ideal[3]}`, text: ideal[3] === "J" ? "이상형이 약속과 계획을 잡아주어 관계에 예측 가능한 안정감을 줘요." : "이상형이 계획 사이에 여백과 즉흥성을 더해 관계를 유연하게 만들어요." });
+      }
+      return insights;
+    }
+
+    function renderResult(idealType, totals) {
+      const profile = PROFILES[idealType];
+      document.querySelector("#resultOverline").textContent = `BASED ON ${state.myType} + 7 RELATION SCENES`;
+      document.querySelector("#myResultType").textContent = state.myType;
+      document.querySelector("#idealResultType").textContent = idealType;
+      document.querySelector("#resultTitle").textContent = `당신의 맞춤 이상형은 ‘${profile.name}’`;
+      document.querySelector("#resultLead").textContent = `${TYPE_CAPTIONS[state.myType]}인 당신의 기본 성향과 실제 연애에서 원하는 소통·위로·생활 리듬을 함께 반영했어요. 질문 답변의 선호도를 중심으로, MBTI 조합은 관계의 균형을 찾는 보조 기준으로 사용했습니다.`;
+      const monogram = document.querySelector("#profileMonogram");
+      monogram.textContent = idealType;
+      monogram.style.setProperty("--profile-color", TYPE_COLORS[idealType]);
+      document.querySelector("#profileName").textContent = profile.name;
+      document.querySelector("#profileRole").textContent = `${idealType} · ${profile.role}`;
+      document.querySelector("#profileSummary").textContent = profile.summary;
+      document.querySelector("#profileTags").replaceChildren(...profile.tags.map(tag => {
+        const span = document.createElement("span"); span.className = "tag"; span.textContent = `# ${tag}`; return span;
+      }));
+
+      document.querySelector("#axisList").replaceChildren(...AXES.map(axis => {
+        const share = Math.round(axisShare(totals, axis.a, axis.b) * 100);
+        const row = document.createElement("div");
+        row.className = "axis-row";
+        row.innerHTML = `<div class="axis-row-head"><span>${axis.label} · ${axis.a} ${share}%</span><span>${axis.b} ${100-share}%</span></div><div class="axis-track"><div class="axis-fill" style="width:${share}%"></div></div>`;
+        return row;
+      }));
+
+      document.querySelector("#insightGrid").replaceChildren(...getPairInsights(state.myType, idealType).map(item => {
+        const div = document.createElement("div");
+        div.className = "insight-item";
+        div.innerHTML = `<span class="insight-axis">${item.axis}</span><p>${item.text}</p>`;
+        return div;
+      }));
+
+      document.querySelector("#strengthList").replaceChildren(...profile.strengths.map(text => { const li = document.createElement("li"); li.textContent = text; return li; }));
+      document.querySelector("#watchText").textContent = profile.watch;
+      document.querySelector("#dateText").textContent = profile.date;
+      document.querySelector("#runnerList").replaceChildren(...state.ranking.slice(1,3).map((entry, index) => {
+        const runnerProfile = PROFILES[entry.type];
+        const div = document.createElement("div");
+        div.className = "runner";
+        div.innerHTML = `<span class="runner-rank">0${index+2}</span><div><b>${entry.type} · ${runnerProfile.name}</b><small>${runnerProfile.tags.slice(0,2).join(" · ")}</small></div>`;
+        return div;
+      }));
+
+      showScreen("resultScreen");
+      window.setTimeout(() => document.querySelector("#resultTitle").focus({ preventScroll: true }), 20);
+    }
+
+    async function shareResult() {
+      const ideal = state.ranking[0]?.type;
+      if (!ideal) return;
+      const profile = PROFILES[ideal];
+      const pageUrl = location.protocol.startsWith("http") ? `\n${location.href}` : "";
+      const text = `[TYPE MATCH 16]\n${state.myType}인 나의 맞춤 이상형은 ${ideal}, '${profile.name}'!\n${profile.summary}${pageUrl}`;
+      try {
+        if (navigator.share && location.protocol.startsWith("http")) {
+          await navigator.share({ title: "TYPE MATCH 16 결과", text, url: location.href });
+          showToast("결과를 공유했어요.");
+        } else if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast("결과가 복사됐어요.");
+        } else {
+          const area = document.createElement("textarea");
+          area.value = text; area.setAttribute("readonly", ""); area.style.position = "fixed"; area.style.opacity = "0";
+          document.body.append(area); area.select(); document.execCommand("copy"); area.remove();
+          showToast("결과가 복사됐어요.");
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") showToast("복사하지 못했어요. 다시 시도해 주세요.");
+      }
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
+    }
+
+    function resetToWelcome(event) {
+      event?.preventDefault();
+      history.replaceState({}, "", location.pathname);
+      state.currentResultId = null;
+      showScreen("welcomeScreen");
+    }
+
+    buildTypePicker();
+    document.querySelector("#openTypesButton").addEventListener("click", () => showScreen("typeScreen"));
+    confirmTypeButton.addEventListener("click", startQuiz);
+    document.querySelector("#quizBackButton").addEventListener("click", goQuestionBack);
+    document.querySelector("#shareButton").addEventListener("click", shareResult);
+    document.querySelector("#restartButton").addEventListener("click", () => { history.replaceState({}, "", location.pathname); startQuiz(); });
+    document.querySelector("#changeTypeButton").addEventListener("click", () => { history.replaceState({}, "", location.pathname); showScreen("typeScreen"); });
+    document.querySelector("#logoButton").addEventListener("click", resetToWelcome);
+    void loadSharedResult();
+  </script>
+</body>
+</html>
